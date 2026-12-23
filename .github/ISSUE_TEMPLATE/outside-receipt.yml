@@ -1,0 +1,71 @@
+name: outside receipt
+description: Paste the one line your own run printed. CI checks it and replies. Nothing in this issue is executed.
+title: "[outside receipt] "
+labels: ["outside-receipt"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## What this form is for
+
+        You ran the kit on your own machine and want the result counted. Paste the **one line**
+        your run printed. A workflow reads that line and nothing else — no code from this issue is
+        executed, no dependency is installed, and the check runs offline.
+
+        ```
+        python runner.py
+        python coverage.py --check
+        python receipt_check.py --emit <your-github-login>
+        ```
+
+        The last command prints a line like:
+
+        ```
+        uibc-kit-check v3 kit=0.4.0 digest=3d9a8b32ffd437fe records=48 verdict=OK actor=<login> judged_against=<16hex> ran_at=2026-12-10T14:02Z env=cp311-win-amd64 history=checked
+        ```
+
+        If your run was red, say so and paste what it printed. A refused receipt is still a
+        receipt; only an absent one is nothing.
+
+  - type: textarea
+    id: line
+    attributes:
+      label: The line your run printed
+      description: One line, starting with `uibc-kit-check v`. Paste it verbatim inside the code block.
+      placeholder: |
+        ```
+        uibc-kit-check v3 kit=0.4.0 digest=... records=48 verdict=OK actor=... judged_against=... ran_at=... env=... history=checked
+        ```
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python version and OS you actually used
+      placeholder: "3.11.9 on Windows 11 / 3.12.4 on Ubuntu 24.04"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: relation
+    attributes:
+      label: Your relation to this repository
+      description: This decides `standing`, not whether the receipt is counted.
+      options:
+        - I am not a maintainer and have never contributed
+        - I have opened an issue or PR before
+        - I am a maintainer (the check will record this as an own dry run)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: honesty
+    attributes:
+      label: Two statements
+      options:
+        - label: I ran the command myself, on a machine I control, and pasted what it printed.
+          required: true
+        - label: I understand the kit checks the shape of evidence, not whether any claim is true.
+          required: true

@@ -1,0 +1,9 @@
+{
+  "file": "trust/maintainers.json",
+  "version": 2,
+  "note": "Each version is appended to trust/maintainers-history.jsonl with its digest the moment it lands. A receipt row records the digest of the version that judged it, so a later edit of this list cannot retroactively turn an outside runner into a maintainer.",
+  "maintainers": [
+    "zhaoxinghua09-cell",
+    "stevenzhao07"
+  ]
+}

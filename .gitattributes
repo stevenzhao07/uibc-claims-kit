@@ -1,0 +1,2 @@
+# The gate hashes exact bytes. Never convert line endings on checkout.
+* -text

@@ -1,0 +1,181 @@
+{
+  "spec": "uibc-claims-kit/vectors/5-numbers",
+  "records": [
+    {
+      "id": "num-01",
+      "claim": "143/146 在读到的输出里",
+      "evidence": {
+        "kind": "url",
+        "url": "https://example.org/a",
+        "reachable": true,
+        "body": "CONFORMANCE OK: 143 vectors, 146 checks"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "ACCEPT",
+      "numbers": [
+        143,
+        146
+      ]
+    },
+    {
+      "id": "num-02",
+      "claim": "96 seed / 384 变体读不到",
+      "evidence": {
+        "kind": "url",
+        "url": "https://example.org/b",
+        "reachable": true,
+        "body": "abstract only, no counts"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "unread_number",
+      "numbers": [
+        96,
+        384
+      ]
+    },
+    {
+      "id": "num-03",
+      "claim": "0.9961 读不到",
+      "evidence": {
+        "kind": "url",
+        "url": "https://example.org/c",
+        "reachable": true,
+        "body": "we report a high detection rate"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "unread_number",
+      "numbers": [
+        "0.9961"
+      ]
+    },
+    {
+      "id": "num-04",
+      "claim": "29/38 在读到的页里",
+      "evidence": {
+        "kind": "url",
+        "url": "https://example.org/d",
+        "reachable": true,
+        "body": "rows=38 full=29 partial=9"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "ACCEPT",
+      "numbers": [
+        29,
+        38
+      ]
+    },
+    {
+      "id": "num-05",
+      "claim": "金额读不到",
+      "evidence": {
+        "kind": "url",
+        "url": "https://example.org/e",
+        "reachable": true,
+        "body": "pricing available"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "unread_number",
+      "numbers": [
+        29
+      ]
+    },
+    {
+      "id": "num-06",
+      "claim": "日期读不到",
+      "evidence": {
+        "kind": "url",
+        "url": "https://example.org/f",
+        "reachable": true,
+        "body": "recently updated"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "unread_number",
+      "numbers": [
+        "2026-12-10"
+      ]
+    },
+    {
+      "id": "num-07",
+      "claim": "摘要前 8 位在读到的输出里",
+      "evidence": {
+        "kind": "url",
+        "url": "https://example.org/g",
+        "reachable": true,
+        "body": "sha256:77146b75"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "ACCEPT",
+      "numbers": [
+        "77146b75"
+      ]
+    },
+    {
+      "id": "num-08",
+      "claim": "复跑数为 1 但读不到",
+      "evidence": {
+        "kind": "url",
+        "url": "https://example.org/h",
+        "reachable": true,
+        "body": "several people ran it"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "unread_number",
+      "numbers": [
+        1
+      ]
+    }
+  ]
+}

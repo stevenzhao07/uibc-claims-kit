@@ -1,0 +1,7 @@
+{
+  "k1": {
+    "pub": "4b39bdd1b81f02e2ff52af17c2cd3ca3e7e4b42965ebbb737d9d32aa7052bc5d",
+    "holder": "maintainer k1 (private half held off-repo)",
+    "alg": "ed25519 (RFC 8032)"
+  }
+}

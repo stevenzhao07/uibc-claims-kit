@@ -1,0 +1,302 @@
+{
+  "spec": "uibc-claims-kit/vectors/4-ledger-real",
+  "records": [
+    {
+      "id": "led-362a",
+      "claim": "362-a：lgd-skill-review / bench-nightly 结论为 success",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "cb6f0c21da7b39259dcd6f838b2a4c197bb54ea5bf0bb02b334589e0fde7528d",
+        "body": "http=200 conclusion=success status=completed name=bench-nightly head=53f8f151",
+        "source": "https://github.com/zhaoxinghua09-cell/lgd-skill-review/actions/runs/48305237141"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "GitHub Actions API (platform, not us)"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "ACCEPT",
+      "numbers": [
+        200
+      ]
+    },
+    {
+      "id": "led-362b",
+      "claim": "362-b：open-review-bench / selftest 结论为 success",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "25a264bbff624c781f741a05791a2684b73fb730ccd149c42523a96ec6906e3f",
+        "body": "http=200 conclusion=success status=completed name=selftest head=e05bf15a",
+        "source": "https://github.com/SynomosAI/open-review-bench/actions/runs/48440561790"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "GitHub Actions API (platform, not us)"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "ACCEPT",
+      "numbers": [
+        200
+      ]
+    },
+    {
+      "id": "led-362c",
+      "claim": "362-c：uibc-core / Vector package 结论为 success",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "a2a2793c940f6e5c79f9b92be2f6531f189d78985527f0148e40ee754ac5432a",
+        "body": "http=200 conclusion=success status=completed name=Vector package head=465debad",
+        "source": "https://github.com/UIBC/uibc-core/actions/runs/48442137353"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "GitHub Actions API (platform, not us)"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "ACCEPT",
+      "numbers": [
+        200
+      ]
+    },
+    {
+      "id": "led-377",
+      "claim": "377：uibc-core / LGD CI（run 48432315003）结论为 success",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "7d51fd342edc85d5e07e55ae9f10f8d5ca4a761acad703038c476ab35f64ecc2",
+        "body": "http=200 conclusion=success status=completed name=LGD CI head=b1aabd9d",
+        "source": "https://github.com/UIBC/uibc-core/actions/runs/48432315003"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "GitHub Actions API (platform, not us)"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "ACCEPT",
+      "numbers": [
+        200
+      ]
+    },
+    {
+      "id": "led-375",
+      "claim": "375：同一 run 可闭（与 377 同源，不重复计入）",
+      "evidence": {
+        "kind": "none"
+      },
+      "by": {
+        "role": "claimant",
+        "who": "this seat"
+      },
+      "proof": {
+        "kind": "format"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "no_binding"
+    },
+    {
+      "id": "led-406",
+      "claim": "收尾件已推桥仓 406",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "ddee749123dba01c89ec017db7ae55c3f9c6c742ddcc1ae8799a8d16718254d0",
+        "body": "inbox/20261210_406_unfinished-closeout_seats.md"
+      },
+      "by": {
+        "role": "claimant",
+        "who": "this seat"
+      },
+      "proof": {
+        "kind": "format"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "self_format"
+    },
+    {
+      "id": "led-409",
+      "claim": "409：AER-1 kit v1.6.1 的上游 72 个向量文件，本地复算摘要与它声明的一致",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "9abed651894cef3080505ef16b1d616639940e83d2fed9ce314a55d749f4e5c9",
+        "body": "aer1-kit v1.6.1 index http=200 files=72 recomputed=4ea44dc07125a6f9 declared=4ea44dc07125a6f9 match=true",
+        "source": "https://github.com/zambodotdev/aer1-kit (index.json + 72 vector files, main)"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "AER-1 upstream repository"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "ACCEPT",
+      "numbers": [
+        200,
+        72
+      ]
+    },
+    {
+      "id": "led-410",
+      "claim": "自有 kit 10 记录全过（410）",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "fd172fad98e94d51af7a275b34bc90ed638c706f87ea8966a247e66771daa917",
+        "body": "CONFORMANCE OK: 3 files, 10 records, 10 checks"
+      },
+      "by": {
+        "role": "claimant",
+        "who": "this seat"
+      },
+      "proof": {
+        "kind": "format"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "self_format",
+      "numbers": [
+        10
+      ]
+    },
+    {
+      "id": "led-368",
+      "claim": "十六家互操作表（368）",
+      "evidence": {
+        "kind": "none"
+      },
+      "by": {
+        "role": "claimant",
+        "who": "this seat"
+      },
+      "proof": {
+        "kind": "format"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "no_binding"
+    },
+    {
+      "id": "led-367",
+      "claim": "PCCP 撤回（367）",
+      "evidence": {
+        "kind": "none"
+      },
+      "by": {
+        "role": "claimant",
+        "who": "this seat"
+      },
+      "proof": {
+        "kind": "format"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "no_binding"
+    },
+    {
+      "id": "led-363",
+      "claim": "三条回复等 Muse 给正文（363）",
+      "evidence": {
+        "kind": "url",
+        "url": "https://github.com/zhaoxinghua09-cell/ai-seats-bridge/blob/main/inbox/20261210_406_unfinished-closeout_seats.md",
+        "reachable": false
+      },
+      "by": {
+        "role": "claimant",
+        "who": "this seat"
+      },
+      "proof": {
+        "kind": "format"
+      },
+      "expected_verdict": "ABSENT"
+    },
+    {
+      "id": "led-282",
+      "claim": "释放链（282）定义过期",
+      "evidence": {
+        "kind": "none"
+      },
+      "by": {
+        "role": "claimant",
+        "who": "this seat"
+      },
+      "proof": {
+        "kind": "format"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "no_binding"
+    },
+    {
+      "id": "led-lucas",
+      "claim": "Lucas 回信已定稿未发",
+      "evidence": {
+        "kind": "none"
+      },
+      "by": {
+        "role": "claimant",
+        "who": "this seat"
+      },
+      "proof": {
+        "kind": "format"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "no_binding"
+    },
+    {
+      "id": "led-pr46",
+      "claim": "PR #46 已自行关闭",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "cc7088880cb470ee46db959f1e3e5690147dc2d6de5fa9b5e992b8371a8cdf51",
+        "body": "closed closed_at 2026-12-10T01:06:59Z"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "GitHub Actions API (platform, not us)"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "ACCEPT"
+    },
+    {
+      "id": "led-aer1neg",
+      "claim": "AER-1 改标签负控为红",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "433c78e4f2a5211652b3e6b14f136b231e258db0123ab7fde79a6c431ea3a8b6",
+        "body": "CONFORMANCE FAILED: chain vector chain-tampered-middle: expected valid, got invalid"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "GitHub Actions API (platform, not us)"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "ACCEPT"
+    },
+    {
+      "id": "led-kitdig",
+      "claim": "自有 kit 摘要（自引）",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "5a27fbea39fa0204badae558cbb814df3db284c0f9916396a0a05d045f009c0a",
+        "body": "sha256:26a36fe913a096bea998eef18145ca500ce8950a5473f782cfed0547c406303f"
+      },
+      "by": {
+        "role": "claimant",
+        "who": "this seat"
+      },
+      "proof": {
+        "kind": "format"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "self_format",
+      "numbers": [
+        "26a36fe9"
+      ]
+    }
+  ]
+}

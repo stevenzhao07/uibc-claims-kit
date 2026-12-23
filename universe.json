@@ -1,0 +1,76 @@
+{
+  "spec": "uibc-claims-kit/universe/1",
+  "committed_at": "2026-12-10T21:00Z",
+  "window": {
+    "from": "2026-12-08",
+    "to": "2026-12-10"
+  },
+  "note": "Every ledger item we claimed to have reviewed in this window, fixed before the run. Omissions become INCOMPLETE_COVERAGE, never a pass.",
+  "corpus_digest": "sha256:e94df5a19ad603b5e26c3e68281c24ca6aebf7d67e628a1419eefc4366bbac3b",
+  "claims": [
+    {
+      "id": "led-362a",
+      "why": "bench-nightly run, platform bytes pinned"
+    },
+    {
+      "id": "led-362b",
+      "why": "selftest run, platform bytes pinned"
+    },
+    {
+      "id": "led-362c",
+      "why": "second repo run, platform bytes pinned"
+    },
+    {
+      "id": "led-377",
+      "why": "three CI reds fixed same day, run links"
+    },
+    {
+      "id": "led-375",
+      "why": "same run as 377: counted once, refused as a duplicate claim"
+    },
+    {
+      "id": "led-406",
+      "why": "closeout table without per-item addresses"
+    },
+    {
+      "id": "led-409",
+      "why": "AER-1 replay, our own hand on the keyboard"
+    },
+    {
+      "id": "led-410",
+      "why": "claims kit proving itself with its own format"
+    },
+    {
+      "id": "led-368",
+      "why": "sixteen-interop table where only three had real runs"
+    },
+    {
+      "id": "led-367",
+      "why": "second annotator promised, not named"
+    },
+    {
+      "id": "led-363",
+      "why": "three replies with no text from muse: still absent"
+    },
+    {
+      "id": "led-282",
+      "why": "release chain: nine items, no single address"
+    },
+    {
+      "id": "led-lucas",
+      "why": "letter sent, no station output returned yet"
+    },
+    {
+      "id": "led-pr46",
+      "why": "PR 46 closed by us, link and reason"
+    },
+    {
+      "id": "led-aer1neg",
+      "why": "AER-1 negative control, two rounds red"
+    },
+    {
+      "id": "led-kitdig",
+      "why": "kit's own digest citing itself"
+    }
+  ]
+}

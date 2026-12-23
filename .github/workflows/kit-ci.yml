@@ -1,0 +1,46 @@
+name: kit-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: records (the digest must not move)
+        run: |
+          python runner.py
+          python runner.py --verbose > verbose.txt
+          grep -q "54 records, 54 checks" verbose.txt
+
+      - name: coverage (rc 0 = clean, rc 2 = looked at and the answer is no; both pass)
+        run: |
+          set +e
+          python coverage.py --check | tee cov.txt
+          rc=${PIPESTATUS[0]}
+          case "$rc" in
+            0|2) echo "coverage verdict accepted (rc=$rc)" ;;
+            *) echo "coverage gate failed (rc=$rc)"; exit 1 ;;
+          esac
+
+      - name: gates
+        run: |
+          python receipt_check.py --selftest
+          python cases_ext.py
+          python coverage.py --selftest
+
+      - name: ed25519 (RFC vectors, interop if present, nine tamper cases)
+        run: python test_ed25519.py
+
+      - name: mutations (a surviving mutant fails the build)
+        run: python mutate.py
+
+      - name: outside audit (each point an outside run raised stays closed)
+        run: python audit_konrad_repro.py

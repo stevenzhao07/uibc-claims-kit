@@ -1,0 +1,95 @@
+name: receipt-check
+
+# A stranger pastes one line; this workflow decides whether it is a receipt.
+#
+# Two rules make this safe to run on issue text:
+#   1. the body is handed to Python through an environment variable, never through a
+#      shell string, so no quoting in the body can become a command;
+#   2. only one line is extracted, and that line is only ever *read* by receipt_check.
+#      Nothing from the issue is executed, imported, or installed.
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    if: contains(github.event.issue.labels.*.name, 'outside-receipt')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: extract one line (no shell interpolation of issue text)
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python - <<'PY'
+          import os, re
+          body = os.environ.get("ISSUE_BODY", "")
+          pat = re.compile(r"^\s*(uibc-kit-check v\d.*)$", re.M)
+          m = pat.search(body)
+          line = m.group(1).strip() if m else ""
+          open("receipt.line", "w", encoding="utf-8").write(line)
+          print("extracted %d characters" % len(line))
+          PY
+
+      - name: adjudicate
+        id: adj
+        env:
+          ACTOR: ${{ github.event.issue.user.login }}
+        run: |
+          set +e
+          LINE=$(cat receipt.line)
+          if [ -z "$LINE" ]; then
+            echo "verdict=NOT_A_RECEIPT" >> "$GITHUB_OUTPUT"
+            echo "detail=no line starting with 'uibc-kit-check v' was found in the issue body" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python receipt_check.py --line "$LINE" --actor "$ACTOR" --json > out.json
+          rc=$?
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          d = json.load(open("out.json", encoding="utf-8"))
+          # point 1: the old line was print("verdict=%s" % d.get("accepted") and "ACCEPTED" or "REFUSED").
+          # % binds tighter than and, so the left operand was the formatted string, always
+          # true, and this step printed ACCEPTED for a refused row.
+          print("verdict=" + ("ACCEPTED" if d.get("accepted") else "REFUSED"))
+          _checks = d.get("checks") or []
+          print("detail=" + str(d.get("reason") or (_checks[-1] if _checks else "seven checks passed")))
+          print("standing=%s" % d.get("standing", "none"))
+          PY
+          exit 0
+
+      - name: reply on the issue
+        uses: actions/github-script@v7
+        env:
+          # point 2: detail text went into a single-quoted JavaScript string, and an
+          # apostrophe in it broke node --check. Through env: it stays data.
+          OUT_V: ${{ steps.adj.outputs.verdict }}
+          OUT_D: ${{ steps.adj.outputs.detail }}
+          OUT_S: ${{ steps.adj.outputs.standing }}
+        with:
+          script: |
+            const v = process.env.OUT_V;
+            const d = process.env.OUT_D;
+            const s = process.env.OUT_S;
+            const body = v === 'ACCEPTED'
+              ? `Receipt accepted.\n\n- verdict: **${v}**\n- standing: \`${s}\`\n- detail: ${d}\n\n` +
+                `This says the row has the shape of a run of this kit. It does not say any claim in it is true, ` +
+                `and it does not say the run was any good.\n\n` +
+                `Thanks — you are the count that was zero.`
+              : `Receipt refused: **${v}**\n\n- detail: ${d}\n\n` +
+                `A refused receipt is still worth posting: it tells us which check failed. ` +
+                `If the failure is ours, it will be fixed and the version bumped; the old line stays refusable.`;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number, body
+            });

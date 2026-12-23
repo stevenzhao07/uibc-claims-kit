@@ -1,0 +1,9 @@
+{
+  "file": "trust/maintainers.json",
+  "version": 1,
+  "note": "Initial list. Kept byte-for-byte so its digest can be recomputed by anyone.",
+  "maintainers": [
+    "zhaoxinghua09-cell",
+    "stevenzhao07"
+  ]
+}

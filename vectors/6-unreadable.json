@@ -1,0 +1,122 @@
+{
+  "spec": "uibc-claims-kit/vectors/6-unreadable",
+  "records": [
+    {
+      "id": "unread-01",
+      "claim": "PDF is present and digest holds, but this kit has no PDF reader",
+      "evidence": {
+        "kind": "bytes",
+        "media_type": "application/pdf",
+        "body_base64": "JVBERi0xLjQKMSAwIG9iago8PD4+CmVuZG9iago=",
+        "sha256": "4cdcd30197a080d2f5aa3c5750a83c03d619523936b79cf0efffdb62ec667b6f"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "UNREADABLE",
+      "expected_reason": "no_reader"
+    },
+    {
+      "id": "unread-02",
+      "claim": "Opaque binary is present and digest holds, but this kit has no reader",
+      "evidence": {
+        "kind": "bytes",
+        "media_type": "application/octet-stream",
+        "body_base64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w==",
+        "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "UNREADABLE",
+      "expected_reason": "no_reader"
+    },
+    {
+      "id": "unread-03",
+      "claim": "Declared text/plain bytes are not UTF-8: unreadable, not absent and not claimant fault",
+      "evidence": {
+        "kind": "bytes",
+        "media_type": "text/plain; charset=utf-8",
+        "body_base64": "Y2xhaW0gYm9keSB3aXRoIGludmFsaWQgYnl0ZTog/w==",
+        "sha256": "865b2995f12f973231eb25d7a7105e8fda0eb109031879f12aa4e1f0a6e99104"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "UNREADABLE",
+      "expected_reason": "invalid_utf8"
+    },
+    {
+      "id": "unread-04",
+      "claim": "CBOR bytes exist but this kit has no canonicalization reader for them",
+      "evidence": {
+        "kind": "bytes",
+        "media_type": "application/cbor",
+        "body_base64": "oWF4AQ==",
+        "sha256": "2956b2cee8e54663cef11aac45368e3a869c862ed7a6fd2dba3a408017ce3e0e"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "UNREADABLE",
+      "expected_reason": "no_reader"
+    },
+    {
+      "id": "unread-05",
+      "claim": "PDF bytes exist but the pinned digest does not match: still a shape fault",
+      "evidence": {
+        "kind": "bytes",
+        "media_type": "application/pdf",
+        "body_base64": "JVBERi0xLjQKMSAwIG9iago8PD4+CmVuZG9iago=",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "digest_mismatch"
+    },
+    {
+      "id": "notrun-01",
+      "claim": "Evidence exists, but this evaluation explicitly did not run its reader",
+      "evidence": {
+        "kind": "bytes",
+        "body": "we publish 3 files",
+        "sha256": "d7fabaeff3fa97e50326f8470d84ce9294b18ae7fe98c2e12300af5ee2587995"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "NOT_RUN",
+      "expected_reason": "not_run",
+      "evaluation": {
+        "ran": false,
+        "why": "reader not run in this evaluation"
+      }
+    }
+  ]
+}

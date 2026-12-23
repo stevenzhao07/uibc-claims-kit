@@ -1,0 +1,146 @@
+{
+  "spec": "uibc-claims-kit/vectors/3-self-format",
+  "records": [
+    {
+      "id": "self-01",
+      "claim": "用自己的格式证明自己",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "a4153f49f18a94de1b4bd3e936df916fce42d82ce6227fcd9fc8290a0b1550c9",
+        "body": "spec 7.2: \"the verifier MUST reject a receipt whose prev_digest does not match the canonical bytes of the previous entry.\""
+      },
+      "by": {
+        "role": "claimant",
+        "who": "this seat"
+      },
+      "proof": {
+        "kind": "format"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "self_format"
+    },
+    {
+      "id": "self-02",
+      "claim": "第三方复跑同一字节",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "a4153f49f18a94de1b4bd3e936df916fce42d82ce6227fcd9fc8290a0b1550c9",
+        "body": "spec 7.2: \"the verifier MUST reject a receipt whose prev_digest does not match the canonical bytes of the previous entry.\""
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "ACCEPT"
+    },
+    {
+      "id": "self-03",
+      "claim": "主张方却给了复跑证明",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "a4153f49f18a94de1b4bd3e936df916fce42d82ce6227fcd9fc8290a0b1550c9",
+        "body": "spec 7.2: \"the verifier MUST reject a receipt whose prev_digest does not match the canonical bytes of the previous entry.\""
+      },
+      "by": {
+        "role": "claimant",
+        "who": "this seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "ACCEPT"
+    },
+    {
+      "id": "self-04",
+      "claim": "数字可读",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "a4153f49f18a94de1b4bd3e936df916fce42d82ce6227fcd9fc8290a0b1550c9",
+        "body": "spec 7.2: \"the verifier MUST reject a receipt whose prev_digest does not match the canonical bytes of the previous entry.\""
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "ACCEPT",
+      "numbers": [
+        "7.2"
+      ]
+    },
+    {
+      "id": "self-05",
+      "claim": "自建台子跑自己，仍算自证",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "a4153f49f18a94de1b4bd3e936df916fce42d82ce6227fcd9fc8290a0b1550c9",
+        "body": "spec 7.2: \"the verifier MUST reject a receipt whose prev_digest does not match the canonical bytes of the previous entry.\""
+      },
+      "by": {
+        "role": "claimant",
+        "who": "this seat"
+      },
+      "proof": {
+        "kind": "format"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "self_format"
+    },
+    {
+      "id": "self-06",
+      "claim": "自建台子被外人跑，转成复跑",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "a4153f49f18a94de1b4bd3e936df916fce42d82ce6227fcd9fc8290a0b1550c9",
+        "body": "spec 7.2: \"the verifier MUST reject a receipt whose prev_digest does not match the canonical bytes of the previous entry.\""
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "ACCEPT"
+    },
+    {
+      "id": "self-07",
+      "claim": "自证且无指针，先判无绑定",
+      "evidence": {
+        "kind": "none"
+      },
+      "by": {
+        "role": "claimant",
+        "who": "this seat"
+      },
+      "proof": {
+        "kind": "format"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "no_binding"
+    },
+    {
+      "id": "self-08",
+      "claim": "自证但字节不符，先判字节",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "body": "spec 7.2: \"the verifier MUST reject a receipt whose prev_digest does not match the canonical bytes of the previous entry.\""
+      },
+      "by": {
+        "role": "claimant",
+        "who": "this seat"
+      },
+      "proof": {
+        "kind": "format"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "digest_mismatch"
+    }
+  ]
+}

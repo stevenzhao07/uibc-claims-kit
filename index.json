@@ -1,0 +1,99 @@
+{
+ "format": "uibc-claims-kit/1",
+ "kit_version": "0.9.0",
+ "frozen": true,
+ "supersedes": "0.8.0",
+ "records": 54,
+ "checks": 54,
+ "evaluated_set_digest": "sha256:e94df5a19ad603b5e26c3e68281c24ca6aebf7d67e628a1419eefc4366bbac3b",
+ "digest_algorithm": "SHA-256 of UTF-8 concatenation of path + NUL + lowercase SHA-256 of exact file bytes + LF, for vector files sorted by ASCII relative path. Excludes index and runner.",
+ "verdicts": [
+  "ACCEPT",
+  "REFUSE(reason)",
+  "ABSENT",
+  "UNREADABLE",
+  "NOT_RUN"
+ ],
+ "rules": {
+  "no_binding": "a claim with no evidence pointer is refused",
+  "absent": "evidence pointed at but not reachable is ABSENT, not PASS",
+  "digest_mismatch": "pinned bytes must be the bytes returned",
+  "self_format": "a claimant may not prove a claim by their own format",
+  "unread_number": "every number stated must be readable in the evidence",
+  "unreadable": "the bytes exist and their digest holds, but this kit has no reader for that shape",
+  "not_run": "the record explicitly says the evaluation was not executed; not a pass"
+ },
+ "families": {
+  "vectors/1-binding.json": 8,
+  "vectors/2-absence.json": 8,
+  "vectors/3-self-format.json": 8,
+  "vectors/4-ledger-real.json": 16,
+  "vectors/5-numbers.json": 8,
+  "vectors/6-unreadable.json": 6
+ },
+ "files": [
+  {
+   "path": "vectors/1-binding.json",
+   "sha256": "8bb89ea469b004493ce724948669e615d814e5fb92aa433e3f8e54b325a2d450"
+  },
+  {
+   "path": "vectors/2-absence.json",
+   "sha256": "12bc75a912a8e386aef0bfec8f0393ceec4d44a0be5483880fa9ffc694c425b9"
+  },
+  {
+   "path": "vectors/3-self-format.json",
+   "sha256": "3f71179092a428e8693098233421393be4f1ee0a5a8591b934840db6edf97cf7"
+  },
+  {
+   "path": "vectors/4-ledger-real.json",
+   "sha256": "d5d1dbe5f3a402e17705bd2388cfdc73e9449ca2397fafc677013644891761bf"
+  },
+  {
+   "path": "vectors/5-numbers.json",
+   "sha256": "b8cc59d485dac7ac52fc11f1dbc16283f877cca51d6ce5b4015401f934be9d91"
+  },
+  {
+   "path": "vectors/6-unreadable.json",
+   "sha256": "d5aab75903a1289893a535276982c4a926071b658fbc9fa9a2f9ab3362723c10"
+  }
+ ],
+ "receipt_gate": "receipt_check.py v3 -- judged_against + ran_at + env; refuses future dates, dates before the freeze, and interpreters that do not exist",
+ "frozen_at": "2026-12-20",
+ "gate_selftest": "receipt_check.py selftest 23 cases incl. env=detected; cases_ext 5; coverage 12; ed25519 18 (22 with cryptography); mutate 11 mutants. 0.9.0 closes the eight points raised by Konrad Gruszka 2026-12-22 (unknown kind, emit order, count, missing reason, maintainer pins, number reading, workflow print, workflow quoting, mutant platform) ; audit_konrad_repro.py 11 cases, wired into kit-ci.yml",
+ "coverage_gate": "coverage.py v1 -- universe.json is fixed before the run and pinned to the corpus digest; omissions are INCOMPLETE_COVERAGE, ABSENT/REFUSE is COVERED-NOT-CLEAN, a drifted corpus is refused",
+ "coverage_selftest": "coverage.py --selftest 12 cases; mutate.py 11 mutants (7 receipt, 3 coverage, 1 ed25519)",
+ "sha256_extra": {
+  "coverage.py": "958354ebf351690d3479a551c2e9decaa285a0152d669c8fd6831c2a58d19f6d",
+  "universe.json": "be3197fd852c6ec4c057d2574493e2cdcd9505ba25beb99e193974dc07b73ba8",
+  "mutate.py": "332af7d690f5c14486a7b418760c7069ac05771d317217509d468bd441adcf0e",
+  ".github/ISSUE_TEMPLATE/outside-receipt.yml": "655eed7c17dab032925aedd0410d322a55604668d7bbc51a45858bb5a5bbb6fe",
+  ".github/workflows/receipt-check.yml": "151a93452dbadea26a14b1c59ce25c07c7ad064967944121296b01303206f9b9",
+  ".github/workflows/kit-ci.yml": "8a05868a13a001f082c5fad6f1ea57dfe53cd64a7e0c79fa964c35a864aeccd9",
+  "ed25519_ref.py": "b4e1b645b192706d817d082022106fde84c8a9f8ced6407417c8ed14047442ee",
+  "test_ed25519.py": "d2f52d4f881a25f898ccd9e0f70aaaa7741ba7fdd4d8a4e104b3feef1b5620d7",
+  "trust/keys.json": "10f1fe064092f21191a74076bba13677da7551d1ace7c831e914a5fabbea926f",
+  "receipt_check.py": "9d25f5be0906fa63f34d54f3e28fa9bacb07339462181269d6ac4a5208d63a08",
+  "trust/keys-history.jsonl": "90a7952277706fd85852833707ff9036361b8671707c7eccdd549b06a51ea126",
+  "check_all.py": "c2450afcb3ba86093655b4828e3fbb498973a3f95103649e28c4e5fdc7c2aadd",
+  "REPRODUCE.md": "173da4946283f9838091f07684ecb6a2afaa9dfdae69f1bb11cb9662bbd5aadb",
+  "README.md": "c11bdbef8137d32d2e7567e9c64fcd1186e4aa5170e1e500a06b5c1b5533f477",
+  "runner.py": "8970ccaff333bf681521809f193b60bd48780bd3d26c3c295b943826fe2b2360",
+  "cases_ext.py": "b10c5625198952ba0a2ca6c793de4cce4a6cdbd33aa5b3d716e19c111062d34f",
+  "trust/maintainers.json": "e0cbdf98ffc124592e3caebae1a9656b72f3a65be0e0c112dc15160a290c0236",
+  "trust/maintainers-history.jsonl": "c2499d392033b90e177b47ffa3f9e22008fea28468aa5700a707b4111c1481a6",
+  "audit_konrad_repro.py": "6fc6672dd4e37f9d07284d52c103c239409a8d37454f7ed92feb8e6e7c65ce2c"
+ },
+ "outside_entry": "issue form .github/ISSUE_TEMPLATE/outside-receipt.yml; workflow receipt-check.yml binds actor= to the issue author login and comments the verdict; nothing in the issue is executed",
+ "ci": "kit-ci.yml runs runner / coverage --check (rc 0 or 2) / gate selftests / mutate on every push and PR",
+ "standing_limit": "outside means an account not on the maintainer list, not a verified person; a second maintainer account can still mint such a row",
+ "signed": "optional; a row may carry sig=<128hex> key=<id>, Ed25519 (RFC 8032) over the row with its own sig/key fields removed; public keys in trust/keys.json",
+ "signature_gate": "receipt_check.py v3 check 12: absent = accepted but labelled unsigned; unknown key, revoked key, bad signature, or a key registered after the row's ran_at = refused; --require-signature makes absence a refusal",
+ "signature_impl": "ed25519_ref.py, pure standard library; checked against three RFC 8032 vectors, against the cryptography package in both directions, and by nine tamper cases (test_ed25519.py)",
+ "signature_limit": "a signature binds a row to a key, and a key to whatever trust/keys.json says; it does not prove a person held the machine",
+ "key_history": "trust/keys-history.jsonl is append-only and dated; a key's birth time is what decides whether it could have signed a row. keys.json alone is trust-on-first-use with no clock",
+ "key_rotation": "a rotated or revoked key is a new line, never an edit; rows signed before the rotation keep verifying",
+ "key_limit": "the history is dated by us. It stops a key being invented after the fact inside this repo; it does not prove the date, and it does not say who held the key",
+ "entry_point": "python check_all.py — runs every gate, knows coverage rc 2 is a pass, prints 'kit=X  N/M gates returned their documented answer'",
+ "reproduce": "REPRODUCE.md — bytes, command, expected output, and what green does not mean",
+ "revised_at": "2026-12-23"
+}

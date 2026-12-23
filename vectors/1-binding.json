@@ -1,0 +1,142 @@
+{
+  "spec": "uibc-claims-kit/vectors/1-binding",
+  "records": [
+    {
+      "id": "bind-01",
+      "claim": "链断被拒",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "a4153f49f18a94de1b4bd3e936df916fce42d82ce6227fcd9fc8290a0b1550c9",
+        "body": "spec 7.2: \"the verifier MUST reject a receipt whose prev_digest does not match the canonical bytes of the previous entry.\""
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "ACCEPT"
+    },
+    {
+      "id": "bind-02",
+      "claim": "无证据指针",
+      "evidence": {
+        "kind": "none"
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "no_binding"
+    },
+    {
+      "id": "bind-03",
+      "claim": "钉的字节不是回来的字节",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "body": "spec 7.2: \"the verifier MUST reject a receipt whose prev_digest does not match the canonical bytes of the previous entry.\""
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "digest_mismatch"
+    },
+    {
+      "id": "bind-04",
+      "claim": "只有一句结论没有指针",
+      "evidence": {
+        "kind": "none"
+      },
+      "by": {
+        "role": "claimant",
+        "who": "this seat"
+      },
+      "proof": {
+        "kind": "format"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "no_binding"
+    },
+    {
+      "id": "bind-05",
+      "claim": "指针指向自己的另一份文档",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "5405f299b517be256d5138f6508ed014f0f43651af4ea34567260d9bec9586a1",
+        "body": "see our other page"
+      },
+      "by": {
+        "role": "claimant",
+        "who": "this seat"
+      },
+      "proof": {
+        "kind": "format"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "self_format"
+    },
+    {
+      "id": "bind-06",
+      "claim": "第三方复跑并留下退出码",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "a4153f49f18a94de1b4bd3e936df916fce42d82ce6227fcd9fc8290a0b1550c9",
+        "body": "spec 7.2: \"the verifier MUST reject a receipt whose prev_digest does not match the canonical bytes of the previous entry.\""
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "ACCEPT"
+    },
+    {
+      "id": "bind-07",
+      "claim": "空字节也要拒",
+      "evidence": {
+        "kind": "bytes",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "body": ""
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "no_binding"
+    },
+    {
+      "id": "bind-08",
+      "claim": "指针存在但 sha256 字段缺失",
+      "evidence": {
+        "kind": "bytes",
+        "body": "spec 7.2: \"the verifier MUST reject a receipt whose prev_digest does not match the canonical bytes of the previous entry.\""
+      },
+      "by": {
+        "role": "outsider",
+        "who": "third-party seat"
+      },
+      "proof": {
+        "kind": "reproduction"
+      },
+      "expected_verdict": "REFUSE",
+      "expected_reason": "digest_mismatch"
+    }
+  ]
+}
